@@ -1,0 +1,37 @@
+[
+  {
+    "card_id": "THX-PC-001",
+    "title": "肺部单一病灶/结节性质与分期评估",
+    "trigger_conditions": ["肺结节", "肺占位", "肺腺癌", "磨玻璃结节"],
+    "required_data": ["structured_clinical_data", "clinical_documents"],
+    "depends_on_cards": []
+  },
+  {
+    "card_id": "THX-PC-002",
+    "title": "纵隔/胸腺占位性质评估与指南核查",
+    "trigger_conditions": ["纵隔", "胸腺瘤", "前上纵隔占位"],
+    "required_data": ["structured_clinical_data", "clinical_documents"],
+    "depends_on_cards": []
+  },
+  {
+    "card_id": "THX-PC-003",
+    "title": "多病灶关系综合评估（多原发 vs 转移鉴别）",
+    "trigger_conditions": ["双病灶", "多病灶", "肺占位合并纵隔占位"],
+    "required_data": ["structured_clinical_data", "clinical_documents"],
+    "depends_on_cards": ["THX-PC-001", "THX-PC-002"]
+  },
+  {
+    "card_id": "THX-PC-004",
+    "title": "术前合并症、用药干扰与跨时域门诊/检验异常评估",
+    "trigger_conditions": ["抗凝", "利伐沙班", "凝血异常", "CEA升高", "门诊对比"],
+    "required_data": ["structured_clinical_data", "latest_outpatient_record"],
+    "depends_on_cards": []
+  },
+  {
+    "card_id": "THX-PC-005",
+    "title": "资料缺失与接口异常场景下的保守鉴别与待补充项核查",
+    "trigger_conditions": ["absent", "unknown", "食管占位", "资料不全"],
+    "required_data": ["clinical_documents"],
+    "depends_on_cards": []
+  }
+]

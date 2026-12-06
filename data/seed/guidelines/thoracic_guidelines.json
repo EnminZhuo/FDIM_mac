@@ -1,0 +1,146 @@
+[
+  {
+    "evidence_id": "EVD:NCCN-NSCLC:C01",
+    "doc_id": "NCCN-NSCLC",
+    "doc_title": "非小细胞肺癌临床诊疗指南（开放摘要版）",
+    "section": "实性肺结节评估与增大随访",
+    "content": "对于直径大于8mm且随访CT较前明确增大的实性肺结节，若合并分叶、短毛刺、胸膜牵拉或CEA升高，恶性概率显著升高，建议行胸部增强CT、PET-CT全身分期评估，并结合穿刺活检或胸腔镜微创手术明确病理。",
+    "applicability_conditions": ["实性肺结节 > 8mm", "随访增大", "拟行外科评估"],
+    "exceptions": ["急性感染性炎症未排除者可先短期抗炎复查"]
+  },
+  {
+    "evidence_id": "EVD:NCCN-NSCLC:C02",
+    "doc_id": "NCCN-NSCLC",
+    "doc_title": "非小细胞肺癌临床诊疗指南（开放摘要版）",
+    "section": "纯磨玻璃结节管理",
+    "content": "持续存在的直径10mm以上纯磨玻璃结节（pGGN）伴内部微血管穿行时，提示原位腺癌（AIS）或微浸润腺癌（MIA）可能，可根据病灶位置与患者意愿考虑薄层CT短期随访或亚肺叶切除术。",
+    "applicability_conditions": ["纯磨玻璃结节 >= 10mm", "无实性成分"],
+    "exceptions": ["高龄严重心肺功能不全者优先随访或立体定向放疗"]
+  },
+  {
+    "evidence_id": "EVD:NCCN-NSCLC:C03",
+    "doc_id": "NCCN-NSCLC",
+    "doc_title": "非小细胞肺癌临床诊疗指南（开放摘要版）",
+    "section": "浸润性肺腺癌免疫组化与分子检测",
+    "content": "穿刺病理提示腺样异型细胞浸润伴TTF-1(+)、NapsinA(+)、P40(-)支持原发性肺腺癌诊断。术前及分期评估建议完善纵隔淋巴结分期（PET-CT或EBUS）及驱动基因（EGFR/ALK等）检测规划。",
+    "applicability_conditions": ["病理确诊肺腺癌"],
+    "exceptions": ["极早期IA期患者分子检测可按临床分期决策"]
+  },
+  {
+    "evidence_id": "EVD:NCCN-NSCLC:C04",
+    "doc_id": "NCCN-NSCLC",
+    "doc_title": "非小细胞肺癌临床诊疗指南（开放摘要版）",
+    "section": "肺腺癌纵隔淋巴结转移鉴别",
+    "content": "肺腺癌发生前纵隔（第3A组/第6组）转移相对少见，但当合并肺门/纵隔多站淋巴结肿大或肿物形态不规则伴坏死浸润时，需警惕纵隔转移；单发边界清晰前上纵隔占位需与胸腺上皮肿瘤鉴别。",
+    "applicability_conditions": ["肺腺癌合并纵隔占位"],
+    "exceptions": ["单纯影像不能替代纵隔组织学或PET-CT评估"]
+  },
+  {
+    "evidence_id": "EVD:THYMOMA-GL:C01",
+    "doc_id": "THYMOMA-GL",
+    "doc_title": "胸腺上皮肿瘤胸外科诊疗指南（开放摘要版）",
+    "section": "前上纵隔占位影像特征",
+    "content": "前上纵隔类圆形软组织肿物、边界清晰、轻中度均匀强化且未见周围大血管明显受侵征象时，首选考虑胸腺瘤可能。临床必须询问眼睑下垂、晨轻暮重、吞咽困难等重症肌无力症状。",
+    "applicability_conditions": ["前上纵隔占位", "影像提示胸腺瘤可能"],
+    "exceptions": ["需排除淋巴瘤、生殖细胞肿瘤及转移瘤"]
+  },
+  {
+    "evidence_id": "EVD:THYMOMA-GL:C02",
+    "doc_id": "THYMOMA-GL",
+    "doc_title": "胸腺上皮肿瘤胸外科诊疗指南（开放摘要版）",
+    "section": "胸腺瘤活检与外科手术原则",
+    "content": "典型可切除胸腺瘤单纯拟行完整切除时通常避免经胸膜穿刺以防种植；但当患者同时合并明确肺癌等其他原发恶性肿瘤、需明确纵隔病灶属双原发还是转移以决定手术方案时，建议行PET-CT、纵隔MRI或MDT评估后决定是否活检。",
+    "applicability_conditions": ["肺部恶性肿瘤合并前纵隔占位", "需鉴别双原发与转移"],
+    "exceptions": ["凝血功能明显异常或抗凝未停药前禁止盲目有创穿刺"]
+  },
+  {
+    "evidence_id": "EVD:THYMOMA-GL:C03",
+    "doc_id": "THYMOMA-GL",
+    "doc_title": "胸腺上皮肿瘤胸外科诊疗指南（开放摘要版）",
+    "section": "重症肌无力术前筛查",
+    "content": "即便患者否认眼睑下垂及吞咽困难等典型症状，拟行前纵隔占位手术前仍建议常规检测乙酰胆碱受体抗体（AChR-Ab）以排除隐匿性重症肌无力，降低术后肌无力危象风险。",
+    "applicability_conditions": ["疑似胸腺瘤拟手术患者"],
+    "exceptions": ["已明确非胸腺来源良性囊肿者可免检"]
+  },
+  {
+    "evidence_id": "EVD:DUAL-LESION:C01",
+    "doc_id": "DUAL-LESION",
+    "doc_title": "胸部多病灶鉴别与多原发肿瘤评估共识（开放摘要版）",
+    "section": "肺腺癌合并前上纵隔占位关系判断",
+    "content": "当右肺下叶已获病理确诊肺腺癌且前上纵隔并存边界清晰、均匀强化的独立类圆形肿物时，必须先分别评估肺病灶分期与纵隔病灶影像特征，再综合对比双原发（肺腺癌合并胸腺瘤）与肺腺癌纵隔转移的依据。",
+    "applicability_conditions": ["双病灶病例", "一灶已有病理、一灶仅影像"],
+    "exceptions": ["缺乏纵隔病理或代谢显像前不得武断定性为单一转移"]
+  },
+  {
+    "evidence_id": "EVD:DUAL-LESION:C02",
+    "doc_id": "DUAL-LESION",
+    "doc_title": "胸部多病灶鉴别与多原发肿瘤评估共识（开放摘要版）",
+    "section": "多病灶进一步确诊检查路径",
+    "content": "对于肺原发癌合并孤立性前纵隔占位，推荐完善全身PET-CT评估纵隔病灶代谢活性及淋巴结转移情况，并结合增强纵隔MRI区分胸腺囊肿、胸腺增生、胸腺瘤与淋巴结转移。",
+    "applicability_conditions": ["肺部肿瘤合并孤立前纵隔占位"],
+    "exceptions": ["对造影剂严重过敏者改行平扫MRI或MDT讨论"]
+  },
+  {
+    "evidence_id": "EVD:RIVA-LABEL:C01",
+    "doc_id": "RIVA-LABEL",
+    "doc_title": "利伐沙班（直接Xa因子抑制剂）临床用药与围手术期指南",
+    "section": "适应症与常规用法用量",
+    "content": "利伐沙班为口服直接Xa因子抑制剂，常用于非瓣膜性心房颤动患者的卒中及体循环栓塞预防，常规剂量为15mg至20mg每日一次随餐口服。",
+    "applicability_conditions": ["心房颤动长期抗凝"],
+    "exceptions": ["重度肾功能不全CrCl<15mL/min禁用"]
+  },
+  {
+    "evidence_id": "EVD:RIVA-LABEL:C02",
+    "doc_id": "RIVA-LABEL",
+    "doc_title": "利伐沙班（直接Xa因子抑制剂）临床用药与围手术期指南",
+    "section": "利伐沙班对凝血检验PT/INR干扰及术前停药窗口",
+    "content": "利伐沙班呈浓度依赖性显著延长凝血酶原时间（PT）及轻度影响APTT，属于药物对凝血检验的直接药理干扰，不可直接等同于原发凝血因子缺乏或肝衰竭。胸外科高出血风险手术或经皮穿刺前，肾功能正常者通常需停用利伐沙班至少48小时并复查凝血指标。",
+    "applicability_conditions": ["服用利伐沙班且PT延长", "拟行胸外科手术或穿刺"],
+    "exceptions": ["合并中重度肾功能不全时术前停药时间需延长至72小时以上并请心内科会诊评估桥接"]
+  },
+  {
+    "evidence_id": "EVD:RIVA-LABEL:C03",
+    "doc_id": "RIVA-LABEL",
+    "doc_title": "利伐沙班（直接Xa因子抑制剂）临床用药与围手术期指南",
+    "section": "围手术期出血与血栓风险平衡",
+    "content": "房颤患者停用直接口服抗凝药（DOAC）期间一般无需常规肝素桥接，仅在极高血栓栓塞风险人群由多学科团队个体化评估。",
+    "applicability_conditions": ["房颤围手术期停药管理"],
+    "exceptions": ["近期急性静脉血栓或机械瓣膜患者需专科评估"]
+  },
+  {
+    "evidence_id": "EVD:ESOPH-GL:C01",
+    "doc_id": "ESOPH-GL",
+    "doc_title": "食管癌胸外科规范化诊疗指南（开放摘要版）",
+    "section": "食管占位诊断与分期必查项目",
+    "content": "进行性吞咽梗阻感伴体重下降及胃镜提示食管中段黏膜粗糙隆起高度怀疑食管恶性肿瘤。确立诊断与制定外科方案必须获取内镜活检病理、颈胸腹增强CT及超声内镜（EUS）T/N分期，并完整核查术前血常规、肝肾功能、凝血及营养指标。",
+    "applicability_conditions": ["食管中段占位待查", "进行性吞咽梗阻"],
+    "exceptions": ["肿瘤致食管重度狭窄超声内镜无法通过时以增强CT和PET-CT补充评估"]
+  },
+  {
+    "evidence_id": "EVD:ESOPH-GL:C02",
+    "doc_id": "ESOPH-GL",
+    "doc_title": "食管癌胸外科规范化诊疗指南（开放摘要版）",
+    "section": "资料不全与检验缺失时的临床安全原则",
+    "content": "当检验子系统异常或院外胃镜病理尚未取回时，不得基于缺失数据推定患者检验正常或无转移，必须在病历与术前讨论中显式列出待补齐病理与检验清单后再定手术方式。",
+    "applicability_conditions": ["检验数据未知或病理未回报"],
+    "exceptions": ["仅急性梗阻出血等急诊危象按急诊抢救流程处理"]
+  },
+  {
+    "evidence_id": "EVD:PREOP-THX:C01",
+    "doc_id": "PREOP-THX",
+    "doc_title": "胸外科住院患者术前综合评估规范（开放摘要版）",
+    "section": "跨时域肿瘤标志物与影像动态对比",
+    "content": "对比入院前门诊与本次住院的CEA及胸部CT病灶径线变化具有重要临床意义：若短周期内实性结节径线明显增加伴CEA持续高于正常上限，进一步强化恶性肿瘤怀疑，应加快病理确诊与术前肺功能（FEV1/DLCO）评估。",
+    "applicability_conditions": ["有入院前门诊检验与影像基线"],
+    "exceptions": ["长期重度吸烟者CEA可轻度假性升高，需结合影像动态综合判断"]
+  },
+  {
+    "evidence_id": "EVD:PREOP-THX:C02",
+    "doc_id": "PREOP-THX",
+    "doc_title": "胸外科住院患者术前综合评估规范（开放摘要版）",
+    "section": "过敏史与围术期抗生素选择",
+    "content": "存在青霉素过敏史的胸外科手术患者，术前预防性抗菌药物应避免β-内酰胺类直接盲用，需按院内抗菌药物规范评估替代方案。",
+    "applicability_conditions": ["记录青霉素过敏史"],
+    "exceptions": ["经规范皮试及药学评估排除交叉过敏者除外"]
+  }
+]

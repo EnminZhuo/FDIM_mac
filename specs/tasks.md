@@ -35,15 +35,15 @@ flowchart LR
 | `T1` | 工程脚手架、Git/uv 工具链与核心配置/错误码 | 无 | `DONE` |
 | `T2` | 全系统 Pydantic v2 数据契约与抽象 Protocol | `T1` | `DONE` |
 | `T3` | 精简高覆盖种子病例、模拟上游 HIS 客户端与三层检查点 | `T2` | `DONE` |
-| `T4` | M1 临床事实整理（字段双路径、双时间分离与连续原文回源） | `T3` | `TODO` |
-| `T5` | 四层分层 Skills 资产与目录索引渐进披露加载器 | `T2` | `TODO` |
-| `T6` | Harness 治理层（按 ID 隔离、120K 字节预算裁剪与白名单） | `T2, T5` | `TODO` |
-| `T7` | 模型与检索适配器（确定性 Mock / OpenAI-compatible 含总时长超时 / 指南切片库） | `T2, T5` | `TODO` |
-| `T8` | M6 Agentic RAG 四阶段子图（BM25 + 向量 + RRF + 重排 + 缺口补查） | `T6, T7` | `TODO` |
-| `T9` | M3 诊断分析、M5 七栏草稿与 `allowed_refs` 硬校验门禁、M7 Stub | `T6, T8` | `TODO` |
-| `T10` | 4 表方言中立持久化（SQLAlchemy 2.0 Async + Alembic）与 `TraceRecorder` | `T2` | `TODO` |
-| `T11` | LangGraph PER 主控状态图全链路编排与 4 表留档串联 | `T3, T4, T6, T7, T8, T9, T10` | `TODO` |
-| `T12` | FastAPI 异步交付（`202`/SSE/`/records`）、离线评测底座与全链路验收 | `T10, T11` | `TODO` |
+| `T4` | M1 临床事实整理（字段双路径、双时间分离与连续原文回源） | `T3` | `DONE` |
+| `T5` | 四层分层 Skills 资产与目录索引渐进披露加载器 | `T2` | `DONE` |
+| `T6` | Harness 治理层（按 ID 隔离、120K 字节预算裁剪与白名单） | `T2, T5` | `DONE` |
+| `T7` | 模型与检索适配器（确定性 Mock / OpenAI-compatible 含总时长超时 / 指南切片库） | `T2, T5` | `DONE` |
+| `T8` | M6 Agentic RAG 四阶段子图（BM25 + 向量 + RRF + 重排 + 缺口补查） | `T6, T7` | `DONE` |
+| `T9` | M3 诊断分析、M5 七栏草稿与 `allowed_refs` 硬校验门禁、M7 Stub | `T6, T8` | `DONE` |
+| `T10` | 4 表方言中立持久化（SQLAlchemy 2.0 Async + Alembic）与 `TraceRecorder` | `T2` | `DONE` |
+| `T11` | LangGraph PER 主控状态图全链路编排与 4 表留档串联 | `T3, T4, T6, T7, T8, T9, T10` | `DONE` |
+| `T12` | FastAPI 异步交付（`202`/SSE/`/records`）、离线评测底座与全链路验收 | `T10, T11` | `DONE` |
 
 ---
 
@@ -117,7 +117,7 @@ flowchart LR
 ---
 
 ### T4：M1 临床事实整理（字段双路径、双时间分离与连续原文回源）
-- **状态**：`TODO`
+- **状态**：`DONE`
 - **前置依赖**：`T3`
 - **参考规范**：[contracts.md](contracts.md) §2、[design.md](design.md) §3.2、[decisions.md](decisions.md) `ADR-004`
 - **输入 / 输出**：
@@ -136,7 +136,7 @@ flowchart LR
 ---
 
 ### T5：四层分层 Skills 资产与目录索引渐进披露加载器
-- **状态**：`TODO`
+- **状态**：`DONE`
 - **前置依赖**：`T2`
 - **参考规范**：[design.md](design.md) §5、[decisions.md](decisions.md) `ADR-005 / ADR-009`
 - **输入 / 输出**：
@@ -159,7 +159,7 @@ flowchart LR
 ---
 
 ### T6：Harness 治理层（按 ID 隔离、120K 字节预算裁剪与白名单）
-- **状态**：`TODO`
+- **状态**：`DONE`
 - **前置依赖**：`T2, T5`
 - **参考规范**：[design.md](design.md) §4、[contracts.md](contracts.md) §3.5 & §6.2、[decisions.md](decisions.md) `ADR-005`
 - **输入 / 输出**：
@@ -178,7 +178,7 @@ flowchart LR
 ---
 
 ### T7：模型与检索适配器（Mock / OpenAI-compatible 含总时长超时 / 指南切片库）
-- **状态**：`TODO`
+- **状态**：`DONE`
 - **前置依赖**：`T2, T5`
 - **参考规范**：[contracts.md](contracts.md) §7、[design.md](design.md) §2 & §5、[decisions.md](decisions.md) `ADR-003 / ADR-006`
 - **输入 / 输出**：
@@ -198,7 +198,7 @@ flowchart LR
 ---
 
 ### T8：M6 Agentic RAG 四阶段子图（BM25 + 向量 + RRF + 重排 + 缺口补查）
-- **状态**：`TODO`
+- **状态**：`DONE`
 - **前置依赖**：`T6, T7`
 - **参考规范**：[design.md](design.md) §3.4、[contracts.md](contracts.md) §3.3、[decisions.md](decisions.md) `ADR-006`
 - **输入 / 输出**：
@@ -217,7 +217,7 @@ flowchart LR
 ---
 
 ### T9：M3 诊断分析、M5 七栏草稿与 `allowed_refs` 硬校验门禁、M7 Stub
-- **状态**：`TODO`
+- **状态**：`DONE`
 - **前置依赖**：`T6, T8`
 - **参考规范**：[design.md](design.md) §3.3、[contracts.md](contracts.md) §3.2 / §3.4 / §4、[decisions.md](decisions.md) `ADR-008`
 - **输入 / 输出**：
@@ -239,7 +239,7 @@ flowchart LR
 ---
 
 ### T10：4 表方言中立持久化（SQLAlchemy 2.0 Async + Alembic）与 `TraceRecorder`
-- **状态**：`TODO`
+- **状态**：`DONE`
 - **前置依赖**：`T2`
 - **参考规范**：[design.md](design.md) §7、[decisions.md](decisions.md) `ADR-007`、[proposal.md](proposal.md) §3 约束 3 & 5
 - **输入 / 输出**：
@@ -263,7 +263,7 @@ flowchart LR
 ---
 
 ### T11：LangGraph PER 主控状态图全链路编排与 4 表留档串联
-- **状态**：`TODO`
+- **状态**：`DONE`
 - **前置依赖**：`T3, T4, T6, T7, T8, T9, T10`
 - **参考规范**：[design.md](design.md) §1 & §3.3、[contracts.md](contracts.md) §3 & §6、[decisions.md](decisions.md) `ADR-001`
 - **输入 / 输出**：
@@ -285,7 +285,7 @@ flowchart LR
 ---
 
 ### T12：FastAPI 异步交付（`202`/SSE/`/records`）、离线评测底座与全链路验收
-- **状态**：`TODO`
+- **状态**：`DONE`
 - **前置依赖**：`T10, T11`
 - **参考规范**：[contracts.md](contracts.md) §5 & §6、[design.md](design.md) §6 & §7、[proposal.md](proposal.md) §4（医院量化验收标准映射到自动化验收）
 - **输入 / 输出**：
