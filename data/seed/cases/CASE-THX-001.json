@@ -1,0 +1,164 @@
+{
+  "case_id": "CASE-THX-001",
+  "description": "标准胸外科单病灶病例：右肺上叶结节，含入院前最近一次门诊跨时域对比与否定症状原文",
+  "patient_id": "PAT-THX-001",
+  "encounter_id": "ENC-THX-2026-001",
+  "responses": {
+    "patient_demographics": {
+      "http_status": 200,
+      "body": {
+        "request_id": "seed-req-001-demo",
+        "patient_id": "PAT-THX-001",
+        "encounter_id": null,
+        "category": "patient_demographics",
+        "query_status": "completed",
+        "error_code": null,
+        "error_message": null,
+        "fetched_at": "2026-12-06T09:00:00+08:00",
+        "records": [
+          {
+            "record_id": "DEMO-001",
+            "patient_id": "PAT-THX-001",
+            "sex": "M",
+            "age_years": 62,
+            "ethnicity": "汉族",
+            "blood_type": "A+",
+            "smoking_history": "吸烟30年，约20支/日，未戒烟",
+            "allergies": ["青霉素"]
+          }
+        ]
+      }
+    },
+    "encounter_info": {
+      "http_status": 200,
+      "body": {
+        "request_id": "seed-req-001-enc",
+        "patient_id": "PAT-THX-001",
+        "encounter_id": "ENC-THX-2026-001",
+        "category": "encounter_info",
+        "query_status": "completed",
+        "error_code": null,
+        "error_message": null,
+        "fetched_at": "2026-12-06T09:00:00+08:00",
+        "records": [
+          {
+            "record_id": "ENC-REC-001",
+            "patient_id": "PAT-THX-001",
+            "encounter_id": "ENC-THX-2026-001",
+            "admission_time": "2026-12-03T10:30:00+08:00",
+            "department": "thoracic_surgery",
+            "attending_physician": "张主任",
+            "chief_complaint": "体检发现右肺上叶结节3月，复查增大1周",
+            "admission_diagnosis": "右肺上叶占位性病变待查"
+          }
+        ]
+      }
+    },
+    "structured_clinical_data": {
+      "http_status": 200,
+      "body": {
+        "request_id": "seed-req-001-struct",
+        "patient_id": "PAT-THX-001",
+        "encounter_id": "ENC-THX-2026-001",
+        "category": "structured_clinical_data",
+        "query_status": "completed",
+        "error_code": null,
+        "error_message": null,
+        "fetched_at": "2026-12-06T09:00:00+08:00",
+        "records": [
+          {
+            "record_id": "LAB-001-CEA",
+            "patient_id": "PAT-THX-001",
+            "encounter_id": "ENC-THX-2026-001",
+            "subtype": "lab",
+            "item_name": "癌胚抗原(CEA)",
+            "event_time": "2026-12-04T07:30:00+08:00",
+            "recorded_at": "2026-12-04T11:20:00+08:00",
+            "value": "8.6",
+            "unit": "ng/mL",
+            "reference_range": "0-5.0",
+            "abnormal_flag": "H"
+          },
+          {
+            "record_id": "VITAL-001-BP",
+            "patient_id": "PAT-THX-001",
+            "encounter_id": "ENC-THX-2026-001",
+            "subtype": "vital",
+            "item_name": "血压",
+            "event_time": "2026-12-03T10:45:00+08:00",
+            "recorded_at": "2026-12-03T10:50:00+08:00",
+            "value": "134/82",
+            "unit": "mmHg",
+            "reference_range": "90-140/60-90",
+            "abnormal_flag": "N"
+          },
+          {
+            "record_id": "EXAM-001-CT",
+            "patient_id": "PAT-THX-001",
+            "encounter_id": "ENC-THX-2026-001",
+            "subtype": "exam_report",
+            "item_name": "胸部增强CT",
+            "event_time": "2026-12-04T14:00:00+08:00",
+            "recorded_at": "2026-12-04T16:30:00+08:00",
+            "modality": "CT",
+            "findings": "右肺上叶尖后段见一约18mm×15mm实性结节，边缘分叶伴短毛刺及胸膜牵拉征，增强扫描明显不均匀强化；纵隔及双肺门未见明显肿大淋巴结。",
+            "impression": "右肺上叶实性结节较2026-11外院CT(14mm)增大，高度怀疑周围型肺癌，建议结合病理检查。"
+          }
+        ]
+      }
+    },
+    "clinical_documents": {
+      "http_status": 200,
+      "body": {
+        "request_id": "seed-req-001-docs",
+        "patient_id": "PAT-THX-001",
+        "encounter_id": "ENC-THX-2026-001",
+        "category": "clinical_documents",
+        "query_status": "completed",
+        "error_code": null,
+        "error_message": null,
+        "fetched_at": "2026-12-06T09:00:00+08:00",
+        "records": [
+          {
+            "record_id": "DOC-001-ADM",
+            "patient_id": "PAT-THX-001",
+            "encounter_id": "ENC-THX-2026-001",
+            "doc_type": "admission_note",
+            "title": "胸外科入院记录",
+            "content": "患者62岁男性，3月前体检胸部CT发现右肺上叶结节约14mm。本次入院偶有轻度干咳，无胸闷、胸痛、呼吸困难，无咯血及消瘦。既往2018年行腹腔镜胆囊切除术，否认高血压、糖尿病病史。",
+            "event_time": "2026-12-03T11:00:00+08:00",
+            "recorded_at": "2026-12-03T13:15:00+08:00"
+          }
+        ]
+      }
+    },
+    "latest_outpatient_record": {
+      "http_status": 200,
+      "body": {
+        "request_id": "seed-req-001-op",
+        "patient_id": "PAT-THX-001",
+        "encounter_id": "ENC-THX-2026-001",
+        "category": "latest_outpatient_record",
+        "query_status": "completed",
+        "error_code": null,
+        "error_message": null,
+        "fetched_at": "2026-12-06T09:00:00+08:00",
+        "records": [
+          {
+            "record_id": "OP-001-LAST",
+            "patient_id": "PAT-THX-001",
+            "encounter_id": "ENC-THX-2026-001",
+            "outpatient_visit_id": "OV-20261120-01",
+            "visit_time": "2026-11-20T09:15:00+08:00",
+            "department": "thoracic_surgery",
+            "chief_complaint": "右肺结节复查随访",
+            "outpatient_diagnoses": ["肺部阴影待查"],
+            "exam_summaries": ["2026-11-18门诊查CEA 5.8 ng/mL，外院胸部CT示右肺上叶结节14mm"],
+            "prescriptions": ["暂未用药，建议收入胸外科进一步评估"],
+            "note_text": "门诊对比既往结节有增大趋势，开具入院证完善增强CT及肿瘤标志物复查。"
+          }
+        ]
+      }
+    }
+  }
+}

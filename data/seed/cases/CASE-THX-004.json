@@ -1,0 +1,125 @@
+{
+  "case_id": "CASE-THX-004",
+  "description": "上游接口业务故障病例：结构化检验检查接口返回 HTTP 200 但 query_status=failed → 必须标 unknown 严禁标 absent",
+  "patient_id": "PAT-THX-004",
+  "encounter_id": "ENC-THX-2026-004",
+  "responses": {
+    "patient_demographics": {
+      "http_status": 200,
+      "body": {
+        "request_id": "seed-req-004-demo",
+        "patient_id": "PAT-THX-004",
+        "encounter_id": null,
+        "category": "patient_demographics",
+        "query_status": "completed",
+        "error_code": null,
+        "error_message": null,
+        "fetched_at": "2026-12-06T09:15:00+08:00",
+        "records": [
+          {
+            "record_id": "DEMO-004",
+            "patient_id": "PAT-THX-004",
+            "sex": "M",
+            "age_years": 67,
+            "ethnicity": "汉族",
+            "blood_type": "AB+",
+            "smoking_history": "吸烟35年，每日15支",
+            "allergies": []
+          }
+        ]
+      }
+    },
+    "encounter_info": {
+      "http_status": 200,
+      "body": {
+        "request_id": "seed-req-004-enc",
+        "patient_id": "PAT-THX-004",
+        "encounter_id": "ENC-THX-2026-004",
+        "category": "encounter_info",
+        "query_status": "completed",
+        "error_code": null,
+        "error_message": null,
+        "fetched_at": "2026-12-06T09:15:00+08:00",
+        "records": [
+          {
+            "record_id": "ENC-REC-004",
+            "patient_id": "PAT-THX-004",
+            "encounter_id": "ENC-THX-2026-004",
+            "admission_time": "2026-12-05T09:30:00+08:00",
+            "department": "thoracic_surgery",
+            "attending_physician": "赵主任",
+            "chief_complaint": "进行性吞咽梗阻感2月",
+            "admission_diagnosis": "食管中段占位待查"
+          }
+        ]
+      }
+    },
+    "structured_clinical_data": {
+      "http_status": 200,
+      "body": {
+        "request_id": "seed-req-004-struct",
+        "patient_id": "PAT-THX-004",
+        "encounter_id": "ENC-THX-2026-004",
+        "category": "structured_clinical_data",
+        "query_status": "failed",
+        "error_code": "HIS_LIS_SUBSYSTEM_TIMEOUT",
+        "error_message": "院内检验检查子系统响应超时，无法返回本次住院结构化临床数据",
+        "fetched_at": "2026-12-06T09:15:00+08:00",
+        "records": []
+      }
+    },
+    "clinical_documents": {
+      "http_status": 200,
+      "body": {
+        "request_id": "seed-req-004-docs",
+        "patient_id": "PAT-THX-004",
+        "encounter_id": "ENC-THX-2026-004",
+        "category": "clinical_documents",
+        "query_status": "completed",
+        "error_code": null,
+        "error_message": null,
+        "fetched_at": "2026-12-06T09:15:00+08:00",
+        "records": [
+          {
+            "record_id": "DOC-004-ADM",
+            "patient_id": "PAT-THX-004",
+            "encounter_id": "ENC-THX-2026-004",
+            "doc_type": "admission_note",
+            "title": "胸外科入院记录",
+            "content": "患者67岁男性，近2月进食干硬食物有胸骨后梗阻感，体重减轻4kg，无明显呕血、黑便。院外胃镜提示食管中段黏膜粗糙隆起，尚未取回正式病理及院内检验报告。",
+            "event_time": "2026-12-05T10:15:00+08:00",
+            "recorded_at": "2026-12-05T11:30:00+08:00"
+          }
+        ]
+      }
+    },
+    "latest_outpatient_record": {
+      "http_status": 200,
+      "body": {
+        "request_id": "seed-req-004-op",
+        "patient_id": "PAT-THX-004",
+        "encounter_id": "ENC-THX-2026-004",
+        "category": "latest_outpatient_record",
+        "query_status": "completed",
+        "error_code": null,
+        "error_message": null,
+        "fetched_at": "2026-12-06T09:15:00+08:00",
+        "records": [
+          {
+            "record_id": "OP-004-LAST",
+            "patient_id": "PAT-THX-004",
+            "encounter_id": "ENC-THX-2026-004",
+            "outpatient_visit_id": "OV-20261129-04",
+            "visit_time": "2026-11-29T10:00:00+08:00",
+            "department": "thoracic_surgery",
+            "chief_complaint": "进食梗阻就诊",
+            "outpatient_diagnoses": ["食管占位待查"],
+            "exam_summaries": ["外院胃镜口述提示食管中段隆起"],
+            "prescriptions": ["开具入院证完善胸腹增强CT及超声内镜"],
+            "note_text": "建议入院后尽快完善术前检验、食管活检病理及分期CT。"
+          }
+        ]
+      }
+    }
+  }
+}

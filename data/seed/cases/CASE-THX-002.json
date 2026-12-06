@@ -1,0 +1,177 @@
+{
+  "case_id": "CASE-THX-002",
+  "description": "双病灶前置依赖病例：病灶A（右肺下叶有穿刺病理）+ 病灶B（前上纵隔仅CT影像）+ 门诊利伐沙班抗凝用药干扰凝血项",
+  "patient_id": "PAT-THX-002",
+  "encounter_id": "ENC-THX-2026-002",
+  "responses": {
+    "patient_demographics": {
+      "http_status": 200,
+      "body": {
+        "request_id": "seed-req-002-demo",
+        "patient_id": "PAT-THX-002",
+        "encounter_id": null,
+        "category": "patient_demographics",
+        "query_status": "completed",
+        "error_code": null,
+        "error_message": null,
+        "fetched_at": "2026-12-06T09:05:00+08:00",
+        "records": [
+          {
+            "record_id": "DEMO-002",
+            "patient_id": "PAT-THX-002",
+            "sex": "F",
+            "age_years": 58,
+            "ethnicity": "汉族",
+            "blood_type": "O+",
+            "smoking_history": "无吸烟史",
+            "allergies": []
+          }
+        ]
+      }
+    },
+    "encounter_info": {
+      "http_status": 200,
+      "body": {
+        "request_id": "seed-req-002-enc",
+        "patient_id": "PAT-THX-002",
+        "encounter_id": "ENC-THX-2026-002",
+        "category": "encounter_info",
+        "query_status": "completed",
+        "error_code": null,
+        "error_message": null,
+        "fetched_at": "2026-12-06T09:05:00+08:00",
+        "records": [
+          {
+            "record_id": "ENC-REC-002",
+            "patient_id": "PAT-THX-002",
+            "encounter_id": "ENC-THX-2026-002",
+            "admission_time": "2026-12-01T09:00:00+08:00",
+            "department": "thoracic_surgery",
+            "attending_physician": "李主任",
+            "chief_complaint": "发现右肺下叶占位伴前上纵隔肿物2周",
+            "admission_diagnosis": "右肺下叶恶性肿瘤伴前纵隔占位待查"
+          }
+        ]
+      }
+    },
+    "structured_clinical_data": {
+      "http_status": 200,
+      "body": {
+        "request_id": "seed-req-002-struct",
+        "patient_id": "PAT-THX-002",
+        "encounter_id": "ENC-THX-2026-002",
+        "category": "structured_clinical_data",
+        "query_status": "completed",
+        "error_code": null,
+        "error_message": null,
+        "fetched_at": "2026-12-06T09:05:00+08:00",
+        "records": [
+          {
+            "record_id": "LAB-002-PT",
+            "patient_id": "PAT-THX-002",
+            "encounter_id": "ENC-THX-2026-002",
+            "subtype": "lab",
+            "item_name": "凝血酶原时间(PT)",
+            "event_time": "2026-12-02T07:20:00+08:00",
+            "recorded_at": "2026-12-02T09:10:00+08:00",
+            "value": "16.8",
+            "unit": "s",
+            "reference_range": "10.0-14.0",
+            "abnormal_flag": "H"
+          },
+          {
+            "record_id": "ORD-002-RIVA",
+            "patient_id": "PAT-THX-002",
+            "encounter_id": "ENC-THX-2026-002",
+            "subtype": "order",
+            "item_name": "利伐沙班片",
+            "event_time": "2026-12-01T11:00:00+08:00",
+            "recorded_at": "2026-12-01T11:05:00+08:00",
+            "order_type": "长期口服",
+            "drug_or_item": "利伐沙班片",
+            "dosage": "15mg",
+            "frequency": "qd",
+            "status": "术前待评估停药"
+          },
+          {
+            "record_id": "EXAM-002-PATH-A",
+            "patient_id": "PAT-THX-002",
+            "encounter_id": "ENC-THX-2026-002",
+            "subtype": "exam_report",
+            "item_name": "右肺下叶CT引导穿刺病理报告",
+            "event_time": "2026-12-03T10:00:00+08:00",
+            "recorded_at": "2026-12-04T15:00:00+08:00",
+            "modality": "PATHOLOGY",
+            "findings": "送检右肺下叶穿刺组织见腺样异型细胞浸润生长，免疫组化TTF-1(+)、NapsinA(+)、P40(-)。",
+            "impression": "病灶A（右肺下叶）：浸润性肺腺癌。"
+          },
+          {
+            "record_id": "EXAM-002-CT-B",
+            "patient_id": "PAT-THX-002",
+            "encounter_id": "ENC-THX-2026-002",
+            "subtype": "exam_report",
+            "item_name": "胸部增强CT文字报告",
+            "event_time": "2026-12-02T14:30:00+08:00",
+            "recorded_at": "2026-12-02T17:00:00+08:00",
+            "modality": "CT",
+            "findings": "1. 右肺下叶背段见32mm×26mm不规则实性肿块（病灶A）；2. 前上纵隔见28mm×21mm类圆形软组织肿物（病灶B），边界尚清晰，轻中度均匀强化，未见明显钙化及周围大血管受侵征象。",
+            "impression": "右肺下叶占位（已穿刺）；前上纵隔占位（病灶B）考虑胸腺瘤可能，需与肺腺癌纵隔转移鉴别。"
+          }
+        ]
+      }
+    },
+    "clinical_documents": {
+      "http_status": 200,
+      "body": {
+        "request_id": "seed-req-002-docs",
+        "patient_id": "PAT-THX-002",
+        "encounter_id": "ENC-THX-2026-002",
+        "category": "clinical_documents",
+        "query_status": "completed",
+        "error_code": null,
+        "error_message": null,
+        "fetched_at": "2026-12-06T09:05:00+08:00",
+        "records": [
+          {
+            "record_id": "DOC-002-ADM",
+            "patient_id": "PAT-THX-002",
+            "encounter_id": "ENC-THX-2026-002",
+            "doc_type": "admission_note",
+            "title": "胸外科入院记录",
+            "content": "患者58岁女性，因咳嗽2周外院查胸部CT提示右肺下叶及前上纵隔双病灶入院。否认眼睑下垂、晨轻暮重及吞咽困难等重症肌无力表现。既往持续性房颤病史2年，规律服用利伐沙班15mg qd抗凝。",
+            "event_time": "2026-12-01T10:00:00+08:00",
+            "recorded_at": "2026-12-01T12:00:00+08:00"
+          }
+        ]
+      }
+    },
+    "latest_outpatient_record": {
+      "http_status": 200,
+      "body": {
+        "request_id": "seed-req-002-op",
+        "patient_id": "PAT-THX-002",
+        "encounter_id": "ENC-THX-2026-002",
+        "category": "latest_outpatient_record",
+        "query_status": "completed",
+        "error_code": null,
+        "error_message": null,
+        "fetched_at": "2026-12-06T09:05:00+08:00",
+        "records": [
+          {
+            "record_id": "OP-002-LAST",
+            "patient_id": "PAT-THX-002",
+            "encounter_id": "ENC-THX-2026-002",
+            "outpatient_visit_id": "OV-20261125-02",
+            "visit_time": "2026-11-25T14:20:00+08:00",
+            "department": "thoracic_surgery",
+            "chief_complaint": "外院CT发现肺及纵隔双占位就诊",
+            "outpatient_diagnoses": ["肺占位待查", "前纵隔占位待查", "心房颤动"],
+            "exam_summaries": ["门诊查心电图示心房颤动，未见明显ST-T急性改变"],
+            "prescriptions": ["利伐沙班片 15mg qd 继续服用至入院评估"],
+            "note_text": "告知患者需分别明确肺部与纵隔病灶性质，并评估抗凝药对穿刺/手术及凝血检验的影响。"
+          }
+        ]
+      }
+    }
+  }
+}

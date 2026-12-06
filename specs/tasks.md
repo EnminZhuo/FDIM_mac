@@ -34,7 +34,7 @@ flowchart LR
 | :--- | :--- | :--- | :--- |
 | `T1` | 工程脚手架、Git/uv 工具链与核心配置/错误码 | 无 | `DONE` |
 | `T2` | 全系统 Pydantic v2 数据契约与抽象 Protocol | `T1` | `DONE` |
-| `T3` | 精简高覆盖种子病例、模拟上游 HIS 客户端与三层检查点 | `T2` | `TODO` |
+| `T3` | 精简高覆盖种子病例、模拟上游 HIS 客户端与三层检查点 | `T2` | `DONE` |
 | `T4` | M1 临床事实整理（字段双路径、双时间分离与连续原文回源） | `T3` | `TODO` |
 | `T5` | 四层分层 Skills 资产与目录索引渐进披露加载器 | `T2` | `TODO` |
 | `T6` | Harness 治理层（按 ID 隔离、120K 字节预算裁剪与白名单） | `T2, T5` | `TODO` |
@@ -96,7 +96,7 @@ flowchart LR
 ---
 
 ### T3：精简高覆盖种子病例、模拟上游 HIS 客户端与三层检查点
-- **状态**：`TODO`
+- **状态**：`DONE`
 - **前置依赖**：`T2`
 - **参考规范**：[contracts.md](contracts.md) §1、[design.md](design.md) §3.1 & §5、[proposal.md](proposal.md) §1.3 & §3 约束 2/3
 - **输入 / 输出**：

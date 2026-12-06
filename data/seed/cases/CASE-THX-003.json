@@ -1,0 +1,124 @@
+{
+  "case_id": "CASE-THX-003",
+  "description": "部分资料确无病例：入院前无门诊记录（HTTP 200 + completed + records=[] → absent）",
+  "patient_id": "PAT-THX-003",
+  "encounter_id": "ENC-THX-2026-003",
+  "responses": {
+    "patient_demographics": {
+      "http_status": 200,
+      "body": {
+        "request_id": "seed-req-003-demo",
+        "patient_id": "PAT-THX-003",
+        "encounter_id": null,
+        "category": "patient_demographics",
+        "query_status": "completed",
+        "error_code": null,
+        "error_message": null,
+        "fetched_at": "2026-12-06T09:10:00+08:00",
+        "records": [
+          {
+            "record_id": "DEMO-003",
+            "patient_id": "PAT-THX-003",
+            "sex": "F",
+            "age_years": 47,
+            "ethnicity": "汉族",
+            "blood_type": "B+",
+            "smoking_history": "无吸烟史",
+            "allergies": []
+          }
+        ]
+      }
+    },
+    "encounter_info": {
+      "http_status": 200,
+      "body": {
+        "request_id": "seed-req-003-enc",
+        "patient_id": "PAT-THX-003",
+        "encounter_id": "ENC-THX-2026-003",
+        "category": "encounter_info",
+        "query_status": "completed",
+        "error_code": null,
+        "error_message": null,
+        "fetched_at": "2026-12-06T09:10:00+08:00",
+        "records": [
+          {
+            "record_id": "ENC-REC-003",
+            "patient_id": "PAT-THX-003",
+            "encounter_id": "ENC-THX-2026-003",
+            "admission_time": "2026-12-04T08:45:00+08:00",
+            "department": "thoracic_surgery",
+            "attending_physician": "王副主任",
+            "chief_complaint": "体检发现左肺下叶磨玻璃结节1月",
+            "admission_diagnosis": "左肺下叶磨玻璃结节"
+          }
+        ]
+      }
+    },
+    "structured_clinical_data": {
+      "http_status": 200,
+      "body": {
+        "request_id": "seed-req-003-struct",
+        "patient_id": "PAT-THX-003",
+        "encounter_id": "ENC-THX-2026-003",
+        "category": "structured_clinical_data",
+        "query_status": "completed",
+        "error_code": null,
+        "error_message": null,
+        "fetched_at": "2026-12-06T09:10:00+08:00",
+        "records": [
+          {
+            "record_id": "EXAM-003-CT",
+            "patient_id": "PAT-THX-003",
+            "encounter_id": "ENC-THX-2026-003",
+            "subtype": "exam_report",
+            "item_name": "胸部薄层CT",
+            "event_time": "2026-12-04T15:00:00+08:00",
+            "recorded_at": "2026-12-04T17:10:00+08:00",
+            "modality": "CT",
+            "findings": "左肺下叶外基底段见11mm纯磨玻璃结节，边界清，内部可见微血管穿行。",
+            "impression": "左肺下叶纯磨玻璃结节（11mm），考虑微浸润腺癌或原位腺癌可能。"
+          }
+        ]
+      }
+    },
+    "clinical_documents": {
+      "http_status": 200,
+      "body": {
+        "request_id": "seed-req-003-docs",
+        "patient_id": "PAT-THX-003",
+        "encounter_id": "ENC-THX-2026-003",
+        "category": "clinical_documents",
+        "query_status": "completed",
+        "error_code": null,
+        "error_message": null,
+        "fetched_at": "2026-12-06T09:10:00+08:00",
+        "records": [
+          {
+            "record_id": "DOC-003-ADM",
+            "patient_id": "PAT-THX-003",
+            "encounter_id": "ENC-THX-2026-003",
+            "doc_type": "admission_note",
+            "title": "胸外科入院记录",
+            "content": "患者47岁女性，常规体检发现左肺下叶磨玻璃结节直接办理住院，无咳嗽、咳痰及发热，否认既往肿瘤史。",
+            "event_time": "2026-12-04T09:30:00+08:00",
+            "recorded_at": "2026-12-04T11:00:00+08:00"
+          }
+        ]
+      }
+    },
+    "latest_outpatient_record": {
+      "http_status": 200,
+      "body": {
+        "request_id": "seed-req-003-op",
+        "patient_id": "PAT-THX-003",
+        "encounter_id": "ENC-THX-2026-003",
+        "category": "latest_outpatient_record",
+        "query_status": "completed",
+        "error_code": null,
+        "error_message": null,
+        "fetched_at": "2026-12-06T09:10:00+08:00",
+        "records": []
+      }
+    }
+  }
+}
