@@ -33,7 +33,7 @@ flowchart LR
 | 任务 ID | 标题 | 前置依赖 | 状态 |
 | :--- | :--- | :--- | :--- |
 | `T1` | 工程脚手架、Git/uv 工具链与核心配置/错误码 | 无 | `DONE` |
-| `T2` | 全系统 Pydantic v2 数据契约与抽象 Protocol | `T1` | `TODO` |
+| `T2` | 全系统 Pydantic v2 数据契约与抽象 Protocol | `T1` | `DONE` |
 | `T3` | 精简高覆盖种子病例、模拟上游 HIS 客户端与三层检查点 | `T2` | `TODO` |
 | `T4` | M1 临床事实整理（字段双路径、双时间分离与连续原文回源） | `T3` | `TODO` |
 | `T5` | 四层分层 Skills 资产与目录索引渐进披露加载器 | `T2` | `TODO` |
@@ -73,7 +73,7 @@ flowchart LR
 ---
 
 ### T2：全系统 Pydantic v2 数据契约与抽象 Protocol
-- **状态**：`TODO`
+- **状态**：`DONE`
 - **前置依赖**：`T1`
 - **参考规范**：[contracts.md](contracts.md) §1～§7、[design.md](design.md) §2
 - **输入 / 输出**：
