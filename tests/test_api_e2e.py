@@ -57,6 +57,14 @@ async def test_health_and_auth_401_never_echoes_raw_token(tmp_path: Path) -> Non
             assert health.status_code == 200
             assert health.json() == {"status": "ok"}
 
+            index_page = await client.get("/")
+            assert index_page.status_code == 200
+            assert '<div id="app"></div>' in index_page.text
+
+            seed_cases = await client.get("/api/v1/seed-cases", headers=_headers())
+            assert seed_cases.status_code == 200
+            assert len(seed_cases.json()["data"]["items"]) == 4
+
             missing_auth = await client.post(
                 "/api/v1/diagnostic-runs",
                 json={"patient_id": "PAT-THX-001", "encounter_id": "ENC-THX-2026-001"},

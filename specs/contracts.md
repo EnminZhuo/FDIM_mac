@@ -225,6 +225,7 @@ ExtractionPath = Literal["code_mapped", "llm_extracted"]
 | `GET /api/v1/diagnostic-runs/{run_id}/events` | `200` | `Accept: text/event-stream` | SSE 事件流（见 5.3） |
 | `GET /api/v1/records` | `200` | Query: `patient_id?`, `encounter_id?`, `status?`, `limit=20`, `offset=0` | `{ "items": list[RunRecordSummary], "total": int }` |
 | `GET /api/v1/records/{run_id}` | `200` | Path: `run_id` | `{ "run": RunRecordDetail, "steps": list[StepRecord], "usage": list[UsageRecord], "evaluations": list[EvaluationRecord] }` |
+| `GET /api/v1/seed-cases` | `200` | Header: 认证头 | `{ "items": list[{ "case_id", "patient_id", "encounter_id", "description" }] }`（仅本地模拟种子模式供联调下拉选择） |
 | `GET /health` | `200` | 无 | `{ "status": "ok" }` |
 
 ### 5.3 SSE 事件契约（`/events`）

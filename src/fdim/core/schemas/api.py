@@ -177,3 +177,18 @@ class HealthResponse(StrictModel):
     """GET /health payload."""
 
     status: Literal["ok"] = "ok"
+
+
+class SeedCaseSummary(StrictModel):
+    """Lightweight seed case metadata for local Vue 3 workbench selection."""
+
+    case_id: str
+    patient_id: str
+    encounter_id: str
+    description: str
+
+
+class SeedCasesListResponse(StrictModel):
+    """GET /api/v1/seed-cases response payload."""
+
+    items: list[SeedCaseSummary] = Field(default_factory=list)

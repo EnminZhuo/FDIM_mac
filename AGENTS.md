@@ -30,6 +30,7 @@ fdim_sdd/
 ├── skills/                   # 分层 Skills 资产（global / node / department / problem_cards）
 ├── data/seed/                # 精简高覆盖合成种子资产（模拟 HIS 病例 + 开放胸外科指南切片）
 ├── alembic/                  # 数据库 Schema 迁移脚本（SQLite / PostgreSQL 通用）
+├── frontend/                 # 轻量 Vue 3 + Vite 临床联调测试工作台
 ├── src/fdim/                 # 业务源码
 └── tests/                    # pytest 单元测试、契约校验测试与端到端验收测试
 ```

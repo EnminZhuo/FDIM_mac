@@ -246,3 +246,21 @@
   3. 工具链锁定 `uv` + `Python 3.12` + `pytest` + `ruff`。
 - **为何选择**：对比直接用系统 Python 3.15（高概率编译失败）或一开始堆全量文本与前端（拖慢核心 SDD 闭环），该取舍在最小依赖与最高架构覆盖度之间达到最优平衡。
 - **结果如何**：保障 `uv sync --dev`、`uv run pytest`、`uv run ruff check` 稳定可复现，使全部开发精力集中于核心引擎与 100% 安全/契约验收闭环。
+
+---
+
+## ADR-010：增补轻量 Vue 3 + Vite 联调测试工作台（采用 `fetch` 流式读取 SSE）
+
+- **状态**：Accepted（2026-12-07） | `Supersedes (Partial): ADR-009`（仅放宽“一期不含前端”限制，增加轻量联调测试台）
+- **对应需求与约束**：[proposal.md](proposal.md) `§2.1 轻量 Vue 3 联调工作台`、`§3 约束3（凭证零落盘/不入 URL）`、`§3 约束4（零自动写回、校验落库后交付）`
+- **针对主体**：前端联调测试层（`frontend/` 及 `src/fdim/api/` 静态托管与 `GET /api/v1/seed-cases`）。
+- **原始问题**：后端 `T1`～`T12` 全部通过 `pytest` 验收后，缺少直观可视化界面体验 `202` 异步提交、SSE 阶段流、五类资料 `present/absent/unknown` 对照七栏草稿编辑及 `/records` 步骤血缘排错。
+- **问题成因分析**：浏览器原生 `EventSource` 不支持自定义 `Authorization` 请求头，若把 Token 拼在 URL Query 里会直接污染访问日志违背网安红线；且额外维护独立前后端端口会增加本地联调摩擦。
+- **原始指标**：*后端已完成 72 项自动化测试，前端可视化联调入口为 0*。
+- **新的方法**：
+  1. 在 `frontend/` 构建轻量 **Vue 3 + Vite** 单页工作台（零重型 UI 框架依赖），对接 `GET /api/v1/seed-cases`、`POST /api/v1/diagnostic-runs`、SSE `/events`、`GET /diagnostic-runs/{run_id}` 与 `/api/v1/records`；
+  2. 使用原生 `fetch()` + `ReadableStream` 逐帧解析 SSE，完整保留标准 `Authorization / X-Actor-Id / X-Department-Code` 请求头，杜绝 Token 进 URL；
+  3. FastAPI 启用本地开发 CORS 并在 `frontend/dist/` 存在时自动同源托管静态页面，单进程即可体验全链路。
+- **为何选择**：对比手写裸 HTML/jQuery（难复用组件状态）与引入重型企业中后台模板（过度设计），精简 Vue 3 Composition API + Vite 既还原项目真实 Vue 3 技术栈，又保持代码清晰克制。
+- **结果如何**：实现一键启动单服务在浏览器端直观体验 4 例胸外科病例分析、引用溯源高亮、草稿只读/本地编辑复核与 4 表 `/records` 排错。
+

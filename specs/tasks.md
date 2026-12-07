@@ -44,6 +44,7 @@ flowchart LR
 | `T10` | 4 表方言中立持久化（SQLAlchemy 2.0 Async + Alembic）与 `TraceRecorder` | `T2` | `DONE` |
 | `T11` | LangGraph PER 主控状态图全链路编排与 4 表留档串联 | `T3, T4, T6, T7, T8, T9, T10` | `DONE` |
 | `T12` | FastAPI 异步交付（`202`/SSE/`/records`）、离线评测底座与全链路验收 | `T10, T11` | `DONE` |
+| `T13` | 轻量 Vue 3 + Vite 临床联调测试工作台与前端接入验证 | `T12` | `DONE` |
 
 ---
 
@@ -303,3 +304,24 @@ flowchart LR
 - **验收测试标准**：
   - `uv run pytest tests/test_evaluation.py tests/test_api_e2e.py -v` 全绿：覆盖 HTTP `202` + SSE 完整事件流 + 发布后 `GET` 读七栏草稿、越界引用拦截后草稿不发布且 `/api/v1/records/{run_id}` 可逆向追溯到越界步骤、401/403 安全检查、评测指标计算与落库回查；
   - 运行全量回归 `uv run pytest`、`uv run ruff check src tests`、`uv run ruff format --check src tests` 100% 全绿。
+
+---
+
+### T13：轻量 Vue 3 + Vite 临床联调测试工作台与前端接入验证
+- **状态**：`DONE`
+- **前置依赖**：`T12`
+- **参考规范**：[proposal.md](proposal.md) §2.1、[design.md](design.md) §6.1、[contracts.md](contracts.md) §5.2、[decisions.md](decisions.md) `ADR-010`
+- **输入 / 输出**：
+  - 输入：已完成并通过 E2E 测试的 FastAPI 后端接口。
+  - 输出：
+    - `src/fdim/api/routes.py` & `app.py`（补齐 `GET /api/v1/seed-cases`、本地开发 CORS 与 `frontend/dist` 静态托管）；
+    - `frontend/`（Vue 3 + Vite 轻量单页工作台：病例选择、`fetch` 流式 SSE 进度时间轴、五类资料状态与原文对照、七栏草稿本地编辑复核、`/records` 只读留痕排错视图）；
+    - `tests/test_api_e2e.py`（补充 `/api/v1/seed-cases` 验收断言）。
+- **关键边界**：
+  - SSE 必须通过 `fetch()` 请求头携带认证信息，绝不将 Token 拼入 URL；
+  - 界面严禁提供任何“写回 HIS 正式诊断/医嘱”按钮，明确标注辅助参考定位；
+  - 必须醒目区分 `absent`（确无资料）与 `unknown`（查询失败待核实）。
+- **验收测试标准**：
+  - `npm run build` 构建 Vue 3 前端零报错生成 `frontend/dist/`；
+  - `uv run pytest -v`、`uv run ruff check src tests`、`uv run ruff format --check src tests` 全绿；
+  - 启动 FastAPI 服务并通过浏览器实测跑通病例提交、SSE 推送、七栏对照与 `/records` 查账。

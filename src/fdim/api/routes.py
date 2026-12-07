@@ -22,6 +22,8 @@ from fdim.core.schemas.api import (
     HealthResponse,
     RecordDetailResponse,
     RecordsListResponse,
+    SeedCasesListResponse,
+    SeedCaseSummary,
     SSEEvent,
 )
 from fdim.core.schemas.workflow import DiagnosticDraft
@@ -70,6 +72,28 @@ class RunEventHub:
 @router.get("/health", response_model=HealthResponse)
 async def health_check() -> HealthResponse:
     return HealthResponse(status="ok")
+
+
+@router.get(
+    "/api/v1/seed-cases",
+    response_model=ApiResponse[SeedCasesListResponse],
+)
+async def list_seed_cases(
+    request: Request,
+    auth: AuthDep,
+) -> ApiResponse[SeedCasesListResponse]:
+    container: Any = request.app.state.container
+    items = (
+        [SeedCaseSummary.model_validate(c) for c in container.his_client.list_seed_cases()]
+        if hasattr(container.his_client, "list_seed_cases")
+        else []
+    )
+    return ApiResponse(
+        code=ExternalErrorCode.OK,
+        message="success",
+        request_id=auth.request_id,
+        data=SeedCasesListResponse(items=items),
+    )
 
 
 @router.post(

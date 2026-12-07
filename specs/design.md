@@ -200,10 +200,11 @@ Skills 资产以声明式文件存放于 `skills/` 目录，启动时加载并�
 
 ## 6. 异步服务交付、发布门禁与两层异常处理
 
-### 6.1 异步提交与 SSE 推送机制
+### 6.1 异步提交、SSE 推送与轻量 Vue 3 联调工作台
 1. 调用方发起分析请求 → FastAPI 解析并脱敏鉴权上下文、校验基础入参、创建 `agent_runs` 初始记录（`status="queued"`）→ 立即返回 HTTP `202 Accepted`（含 `run_id` 与状态查询/SSE 链接），后台异步协程启动 PER 编排。
 2. SSE 接口持续向调用方推送细粒度进度事件（如 `his_fetched`、`m1_completed`、`plan_created`、`task_started`、`task_completed`、`replan_decided`、`draft_published`、`run_failed`）。
 3. **严格发布门禁**：M5 生成的七栏草稿**绝不逐 Token 流式直出**；必须先完成 Schema 校验 + `allowed_refs` 硬校验 + 写入 `agent_runs` 成功落库后，才推送 `draft_published` 就绪事件，调用方再通过只读详情接口获取已校验草稿。
+4. **轻量 Vue 3 联调工作台（`frontend/`）**：基于 Vue 3 + Vite 实现单页联调界面，通过 `fetch()` 流式读取 SSE（保留标准 `Authorization` / `X-Actor-Id` 请求头，绝不将 Token 放入 URL 参数），支持种子病例一键提交、五类资料状态与原文对照、七栏草稿本地编辑复核（无写回按钮）与 `/records` 留痕排错回查；构建产物 `frontend/dist/` 可直接由 FastAPI 托管同源访问。
 
 ### 6.2 两层异常处理策略
 对外统一响应信封与对内精确业务错误码的定义见 [contracts.md](contracts.md)，运行期恢复策略严格分层：

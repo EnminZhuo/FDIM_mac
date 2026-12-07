@@ -8,10 +8,12 @@ from contextlib import asynccontextmanager
 from dataclasses import dataclass, field
 
 from fastapi import FastAPI, HTTPException, Request
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 
 from fdim.api.routes import RunEventHub, router
-from fdim.core.config import FDIMSettings, get_settings
+from fdim.core.config import PROJECT_ROOT, FDIMSettings, get_settings
 from fdim.core.errors import ExternalErrorCode, FDIMError
 from fdim.core.protocols import HISUpstreamClient, LLMClient
 from fdim.domain.evaluation import EvaluationService
@@ -167,6 +169,24 @@ def create_app(
     app = FastAPI(
         title="FDIM FM-01 Clinical Diagnostic Assistant", version="0.1.0", lifespan=lifespan
     )
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=[
+            "http://localhost:5173",
+            "http://127.0.0.1:5173",
+            "http://localhost:8000",
+            "http://127.0.0.1:8000",
+        ],
+        allow_credentials=False,
+        allow_methods=["GET", "POST", "OPTIONS"],
+        allow_headers=[
+            "Authorization",
+            "Content-Type",
+            "X-Actor-Id",
+            "X-Department-Code",
+            "X-Request-Id",
+        ],
+    )
     app.state.container = container
     app.include_router(router)
 
@@ -213,5 +233,9 @@ def create_app(
                 "data": None,
             },
         )
+
+    frontend_dist = PROJECT_ROOT / "frontend" / "dist"
+    if frontend_dist.exists():
+        app.mount("/", StaticFiles(directory=str(frontend_dist), html=True), name="frontend")
 
     return app
